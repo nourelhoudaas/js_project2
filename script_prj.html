@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /**********manipulation de chaines***********************/
+      /*1 reverse **/
+      function reverseString(str) {
+        return str.split("").reverse().join("");
+      }
+
+      /*2 compter les caract*/
+      function countercaract(str) {
+        let count = 0;
+        for (let i = 0; str[i] !== undefined; i++) {
+          count++;
+        }
+        return count;
+      }
+
+      /*premiere lettre en maj*/
+      function capitalizeFirstLetter(str) {
+        if (str.length === 0) {
+          return str;
+        }
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
+      let userInput = prompt("donnez un mot ");
+
+      if (userInput !== null && userInput !== "") {
+        let capitalized = capitalizeFirstLetter(userInput);
+        alert("Premiere lettre en maj " + capitalized);
+
+        let reversed = reverseString(userInput);
+        alert("chaine en inverse " + reversed);
+
+        let totalChars = countercaract(userInput);
+        alert("nbr de caractere  " + totalChars);
+      } else {
+        alert("rien n a ete saisi");
+      }
+      /***********************************************************/
+
+      /**********Fonctions sur les tableaux***********************/
+      /*1 Trouver le max et le min**/
+      function findMaxMin(arr) {
+        if (arr.length === 0) {
+          return null;
+        }
+        //initialisation des val min et max
+        let max = arr[0];
+        let min = arr[0];
+
+        //parcour de la boucle
+        for (let i = 1; i < arr.length; i++) {
+          if (arr[i] > max) {
+            max = arr[i];
+          }
+          if (arr[i] < min) {
+            min = arr[i];
+          }
+        }
+        return { max: max, min: min };
+      }
+      console.log("le max et min du tab " + [3, 5, 1, 8, -2, 7] + " sont:"+ findMaxMin([3, 5, 1, 8, -2, 7]).max + " et " + findMaxMin([3, 5, 1, 8, -2, 7]).min);
+      console.log("******************************");
+
+      /*2 Somme d un tableau**/
+      function sumArray(arr) {
+        let sum = 0;
+        for (let i = 0; i < arr.length; i++) {
+          sum += arr[i];
+        }
+        return sum;
+      }
+      console.log("la somme du tab " + [3, 5, 1, 8, -2, 7] + " est:" + sumArray([3, 5, 1, 8, -2, 7]));
+      console.log("******************************");
+
+      /**3 filtre tab selon condition**/
+      function filterArray(arr, conditionFunc) {
+        let filteredArr = [];
+        for (let i = 0; i < arr.length; i++) {
+          if (conditionFunc(arr[i])) {
+            filteredArr.push(arr[i]);
+          }
+        }
+        return filteredArr;
+      }
+      //exp:filtre des nbr paires
+      function isPair(num) {
+        return num % 2 === 0;
+      }
+      console.log("les nbr paires du tab " + [3, 5, 1, 8, -2, 7] + " sont:"+ filterArray([3, 5, 1, 8, -2, 7], isPair));
+      console.log("******************************");
+      /***********************************************************/
+
+      /**********fct mathematiques***********************/
+      /*1 factorielle**/
+      function factorial(n) {
+        if (n === 0 || n === 1) return 1;
+        else return n * factorial(n - 1);
+      }
+      console.log("Factorielle de 5 est "+ factorial(5));
+      console.log("Factorielle de 0 est "+factorial(0));
+      console.log("******************************");
+
+      /*2 nbr premiers**/
+      function isPremier(num) {
+        if (num <= 1) return false;
+        else
+          for (let i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i === 0) {
+              return "non premier";
+            }
+          }
+        return "premier";
+      }
+      console.log("le nbr 11 est "+ isPremier(11));
+      console.log("le nbr 4 est "+ isPremier(4));
+      console.log("******************************");
+
+      /*3 fibonacci**/
+      function fibonacci(n) {
+        if (n <= 0) return [];
+        else if (n === 1) return [0];
+        else if (n === 2) return [0, 1];
+        else {
+          let fibSeq = [0, 1];
+          for (let i = 2; i < n; i++) {
+            fibSeq.push(fibSeq[i - 1] + fibSeq[i - 2]);
+          }
+          return fibSeq;
+        }
+      }
+        console.log("la sequence fibonacci de 7 est "+ fibonacci(7));
+        console.log("la sequence fibonacci de 1 est "+ fibonacci(1));
+        console.log("******************************");
+      /***********************************************************/
+    </script>
+  </body>
+</html>
